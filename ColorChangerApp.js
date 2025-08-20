@@ -1,16 +1,21 @@
-// ColorChangerApp.js
 import React, { useState } from 'react';
 import { View, Button, StyleSheet } from 'react-native';
 
+const colors = ['white', 'cyan', 'lightgreen'];
+
 const ColorChangerApp = () => {
-  const [bgColor, setBgColor] = useState('white');
+  const [bgColor, setBgColor] = useState(colors[0]);
 
   return (
     <View style={[styles.container, { backgroundColor: bgColor }]}>
       <View style={styles.buttonGroup}>
-        <Button title="White" onPress={() => setBgColor('white')} />
-        <Button title="Violet" onPress={() => setBgColor('violet')} />
-        <Button title="Yellow" onPress={() => setBgColor('yellow')} />
+        {colors.map((color) => (
+          <Button
+            key={color}
+            title={color.charAt(0).toUpperCase() + color.slice(1)}
+            onPress={() => setBgColor(color)}
+          />
+        ))}
       </View>
     </View>
   );
