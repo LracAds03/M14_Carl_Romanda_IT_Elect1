@@ -1,16 +1,23 @@
-// App.js
-import React from 'react';
-// Uncomment one of the following lines to test each app
-import CounterApp from './Activity5/CounterApp';
-import ColorChangerApp from './Activity5/ColorChangerApp';
+import { StatusBar } from 'expo-status-bar';
+import { StyleSheet, Text, View } from 'react-native';
+import MessengerApp from './MidAct1/MessengerApp';
+import CommentApp from './MidAct1/CommentApp';
 
-const App = () => {
+export default function App() {
   return (
-    <>
-      <CounterApp />
-      { <ColorChangerApp /> }
-    </>
-  );
-};
+    <View style={styles.container}>
 
-export default App;
+  <MessengerApp/>
+  <CommentApp/>
+
+      <StatusBar style="auto" />
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+    
+  },
+});
