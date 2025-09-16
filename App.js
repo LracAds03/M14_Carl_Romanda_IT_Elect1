@@ -1,16 +1,21 @@
-// App.js
-import React from 'react';
-// Uncomment one of the following lines to test each app
-import CounterApp from './CounterApp';
-import ColorChangerApp from './ColorChangerApp';
+import { StatusBar } from "expo-status-bar";
+import { StyleSheet, Text, View } from "react-native";
 
-const App = () => {
+export default function App() {
   return (
-    <>
-      <CounterApp />
-      { <ColorChangerApp /> }
-    </>
+    <View style={styles.container}>
+      <Text>Carl Romanda</Text>
+      <Text>BSIT 3 Block 1</Text>
+      <StatusBar style="auto" />
+    </View>
   );
-};
+}
 
-export default App;
+const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+    backgroundColor: "#fff",
+    alignItems: "center",
+    justifyContent: "center",
+  }
+});
