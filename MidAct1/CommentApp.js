@@ -1,35 +1,23 @@
+
 import React, { useState } from "react";
-import {
-  View,
-  Text,
-  TextInput,
-  Button,
-  FlatList,
-  StyleSheet,
-  SafeAreaView,
-  TouchableOpacity,
-} from "react-native";
+import { View, Text, TextInput, Button, FlatList, TouchableOpacity } from "react-native";
+
 
 export default function CommentApp() {
-  const [comments, setComments] = useState([]); // list of comments
-  const [newComment, setNewComment] = useState(""); // new comment text
-  const [replyText, setReplyText] = useState(""); // reply text
-  const [activeReplyId, setActiveReplyId] = useState(null); // which comment is being replied to
+  const [comments, setComments] = useState([]);
+  const [newComment, setNewComment] = useState("");
+  const [replyText, setReplyText] = useState("");
+  const [activeReplyId, setActiveReplyId] = useState(null);
 
-  // Add a new top-level comment
   const addComment = () => {
-    if (newComment.trim() === "") return;
-    const newItem = {
-      id: Date.now().toString(),
-      text: newComment,
-      likes: 0,
-      replies: [],
-    };
-    setComments([...comments, newItem]);
+    if (!newComment.trim()) return;
+    setComments([
+      ...comments,
+      { id: Date.now().toString(), text: newComment, likes: 0, replies: [] },
+    ]);
     setNewComment("");
   };
 
-  // Like a comment
   const likeComment = (id) => {
     setComments(
       comments.map((c) =>
@@ -38,16 +26,12 @@ export default function CommentApp() {
     );
   };
 
-  // Add a reply to a comment
   const addReply = (id) => {
-    if (replyText.trim() === "") return;
+    if (!replyText.trim()) return;
     setComments(
       comments.map((c) =>
         c.id === id
-          ? {
-              ...c,
-              replies: [...c.replies, { id: Date.now().toString(), text: replyText }],
-            }
+          ? { ...c, replies: [...c.replies, { id: Date.now().toString(), text: replyText }] }
           : c
       )
     );
@@ -56,25 +40,20 @@ export default function CommentApp() {
   };
 
   const renderComment = ({ item }) => (
-    <View style={styles.commentContainer}>
-      <Text style={styles.commentText}>{item.text}</Text>
-
-      {/* Like & Reply buttons */}
-      <View style={styles.actions}>
+    <View style={{ marginBottom: 12, padding: 8, backgroundColor: '#eee', borderRadius: 6 }}>
+      <Text>{item.text}</Text>
+      <View style={{ flexDirection: 'row', marginTop: 4 }}>
         <TouchableOpacity onPress={() => likeComment(item.id)}>
-          <Text style={styles.likeText}>👍 {item.likes}</Text>
+          <Text style={{ marginRight: 16 }}>👍 {item.likes}</Text>
         </TouchableOpacity>
-
         <TouchableOpacity onPress={() => setActiveReplyId(item.id)}>
-          <Text style={styles.replyText}>💬 Reply</Text>
+          <Text>💬 Reply</Text>
         </TouchableOpacity>
       </View>
-
-      {/* Show reply input if active */}
       {activeReplyId === item.id && (
-        <View style={styles.replyInputRow}>
+        <View style={{ flexDirection: 'row', marginTop: 4 }}>
           <TextInput
-            style={styles.replyInput}
+            style={{ flex: 1, borderWidth: 1, borderColor: '#aaa', borderRadius: 5, padding: 4, marginRight: 4, backgroundColor: '#fff' }}
             placeholder="Write a reply..."
             value={replyText}
             onChangeText={setReplyText}
@@ -82,14 +61,10 @@ export default function CommentApp() {
           <Button title="Send" onPress={() => addReply(item.id)} />
         </View>
       )}
-
-      {/* Replies */}
       {item.replies.length > 0 && (
-        <View style={styles.replyContainer}>
+        <View style={{ marginTop: 4, paddingLeft: 10 }}>
           {item.replies.map((r) => (
-            <Text key={r.id} style={styles.replyTextItem}>
-              ↳ {r.text}
-            </Text>
+            <Text key={r.id} style={{ fontSize: 13, color: '#555' }}>↳ {r.text}</Text>
           ))}
         </View>
       )}
@@ -97,103 +72,27 @@ export default function CommentApp() {
   );
 
   return (
-    <SafeAreaView style={styles.safeArea}>
-      <View style={styles.container}>
-        {/* Comment List */}
-        <FlatList
-          data={comments}
-          keyExtractor={(item) => item.id}
-          renderItem={renderComment}
+    <View style={{ flex: 1, padding: 12, backgroundColor: '#fafafa' }}>
+      <FlatList
+        data={comments}
+        keyExtractor={(item) => item.id}
+        renderItem={renderComment}
+        ListEmptyComponent={<Text style={{ textAlign: 'center', marginTop: 20 }}>No comments yet.</Text>}
+      />
+      <View style={{ flexDirection: 'row', marginTop: 8 }}>
+        <TextInput
+          style={{ flex: 1, borderWidth: 1, borderColor: '#aaa', borderRadius: 20, paddingHorizontal: 12, backgroundColor: '#fff', marginRight: 6 }}
+          placeholder="Write a comment..."
+          value={newComment}
+          onChangeText={setNewComment}
         />
-
-        {/* New Comment Input */}
-        <View style={styles.inputRow}>
-          <TextInput
-            style={styles.input}
-            placeholder="Write a comment..."
-            value={newComment}
-            onChangeText={setNewComment}
-          />
-          <Button title="Post" onPress={addComment} />
-        </View>
+        <Button title="Post" onPress={addComment} />
       </View>
-    </SafeAreaView>
+    </View>
   );
 }
 
-const styles = StyleSheet.create({
-  safeArea: {
-    flex: 1,
-    backgroundColor: "#f5f5f5",
-  },
-  container: {
-    flex: 1,
-    padding: 10,
-  },
-  commentContainer: {
-    backgroundColor: "#fff",
-    padding: 10,
-    marginBottom: 10,
-    borderRadius: 8,
-    elevation: 2,
-  },
-  commentText: {
-    fontSize: 16,
-    marginBottom: 5,
-  },
-  actions: {
-    flexDirection: "row",
-    marginBottom: 5,
-  },
-  likeText: {
-    marginRight: 15,
-    color: "blue",
-  },
-  replyText: {
-    color: "green",
-  },
-  replyInputRow: {
-    flexDirection: "row",
-    alignItems: "center",
-    marginTop: 5,
-  },
-  replyInput: {
-    flex: 1,
-    borderWidth: 1,
-    borderColor: "#ccc",
-    borderRadius: 10,
-    paddingHorizontal: 10,
-    marginRight: 5,
-    backgroundColor: "#fff",
-  },
-  replyContainer: {
-    marginTop: 5,
-    paddingLeft: 10,
-    borderLeftWidth: 2,
-    borderLeftColor: "#ddd",
-  },
-  replyTextItem: {
-    fontSize: 14,
-    color: "#555",
-    marginVertical: 2,
-  },
-  inputRow: {
-    flexDirection: "row",
-    marginTop: 10,
-    borderTopWidth: 1,
-    borderTopColor: "#ccc",
-    paddingTop: 5,
-  },
-  input: {
-    flex: 1,
-    borderWidth: 1,
-    borderColor: "#ccc",
-    borderRadius: 20,
-    paddingHorizontal: 15,
-    marginRight: 10,
-    backgroundColor: "white",
-  },
-});
+
 
 
 
